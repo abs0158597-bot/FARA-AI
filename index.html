@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FARA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d19;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ min-height:100vh;padding:25px 16px;
+}
+h1{font-size:36px;color:#55d9ff;margin-top:35px}
+p{color:#a9b9d0}
+.circle{
+ width:175px;height:175px;border-radius:50%;
+ margin:65px auto 25px;
+ background:linear-gradient(135deg,#163c70,#6326a5);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 40px #267bd977;
+ font-size:65px;
+}
+button{
+ background:#168edb;color:white;border:0;
+ padding:16px 30px;border-radius:30px;
+ font-size:17px;margin:10px;
+}
+#status{color:#55d9ff;margin:25px}
+#answer{
+ background:#111d30;border-radius:16px;
+ padding:20px;margin:20px auto;max-width:450px;
+ min-height:75px;line-height:1.6;
+}
+</style>
+</head>
+<body>
+<h1>FARA AI</h1>
+<p>Your Voice. Your Assistant.</p>
+
+<div class="circle">🎙️</div>
+
+<button onclick="startListening()">🎤 কথা বলুন</button>
+<button onclick="stopListening()">বন্ধ করুন</button>
+
+<div id="status">FARA প্রস্তুত আছে</div>
+<div id="answer">তোমার নির্দেশের অপেক্ষায়...</div>
+
+<script>
+const statusBox=document.getElementById("status");
+const answerBox=document.getElementById("answer");
+
+const SpeechRecognition =
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+let recognition;
+
+function speak(text){
+ const msg=new SpeechSynthesisUtterance(text);
+ msg.lang="bn-BD";
+ speechSynthesis.cancel();
+ speechSynthesis.speak(msg);
+}
+
+function startListening(){
+ if(!SpeechRecognition){
+  statusBox.innerText="এই ব্রাউজারে Voice Recognition নেই";
+  return;
+ }
+
+ recognition=new SpeechRecognition();
+ recognition.lang="bn-BD";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ recognition.onstart=()=>{
+  statusBox.innerText="FARA তোমার কথা শুনছে...";
+ };
+
+ recognition.onresult=(event)=>{
+  const command=event.results[0][0].transcript;
+  answerBox.innerText="তুমি বলেছ: "+command;
+  processCommand(command);
+ };
+
+ recognition.onerror=()=>{
+  statusBox.innerText="মাইক্রোফোন বা নেটওয়ার্ক পরীক্ষা করো";
+ };
+
+ recognition.onend=()=>{
+  statusBox.innerText="FARA প্রস্তুত আছে";
+ };
+
+ recognition.start();
+}
+
+function stopListening(){
+ if(recognition) recognition.stop();
+ speechSynthesis.cancel();
+ statusBox.innerText="শোনা বন্ধ";
+}
+
+function processCommand(command){
+ const text=command.toLowerCase();
+ let reply="তোমার কথা শুনেছি। এই কাজটি শেখার জন্য আমাকে আরও ফিচার দিতে হবে।";
+
+ if(text.includes("হ্যালো") || text.includes("hello")){
+  reply="হ্যালো! আমি FARA। তোমাকে কীভাবে সাহায্য করতে পারি?";
+ }
+ else if(text.includes("তোমার নাম")){
+  reply="আমার নাম FARA AI।";
+ }
+ else if(text.includes("সময়")){
+  reply="এখন সময় "+new Date().toLocaleTimeString("bn-BD");
+ }
+ else if(text.includes("তারিখ")){
+  reply="আজকের তারিখ "+new Date().toLocaleDateString("bn-BD");
+ }
+ else if(text.includes("ইউটিউব")){
+  reply="ইউটিউব খুলছি।";
+  window.open("https://www.youtube.com","_blank");
+ }
+ else if(text.includes("গুগল")){
+  reply="গুগল খুলছি।";
+  window.open("https://www.google.com","_blank");
+ }
+
+ answerBox.innerText=reply;
+ speak(reply);
+}
+</script>
+</body>
+  </html>
