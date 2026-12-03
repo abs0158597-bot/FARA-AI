@@ -56,12 +56,20 @@ const SpeechRecognition =
 
 let recognition;
 
-function speak(text){
- const msg=new SpeechSynthesisUtterance(text);
- msg.lang="bn-BD";
- speechSynthesis.cancel();
- speechSynthesis.speak(msg);
-}
+function speak(text) {
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.lang = "bn-BD";
+
+  const voices = speechSynthesis.getVoices();
+  const femaleVoice = voices.find(v =>
+    /female|woman|girl/i.test(v.name) &&
+    v.lang.toLowerCase().startsWith("bn")
+  );
+
+  msg.voice = femaleVoice || null;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(msg);
+ }
 
 function startListening(){
  if(!SpeechRecognition){
