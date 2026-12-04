@@ -112,7 +112,12 @@ function stopListening(){
 function processCommand(command){
  const text=command.toLowerCase();
  let reply="তোমার কথা শুনেছি। এই কাজটি শেখার জন্য আমাকে আরও ফিচার দিতে হবে।";
-
+const extraReply = extraFeature(text);
+if (extraReply) {
+  answerBox.innerText = extraReply;
+  speak(extraReply);
+  return;
+ }
  if(text.includes("হ্যালো") || text.includes("hello")){
   reply="হ্যালো! আমি FARA। তোমাকে কীভাবে সাহায্য করতে পারি?";
  }
@@ -137,6 +142,32 @@ function processCommand(command){
  answerBox.innerText=reply;
  speak(reply);
 }
+function extraFeature(command) {
+  command = command.toLowerCase();
+
+  if (command.includes("সময়") || command.includes("কটা বাজে")) {
+    return "এখন সময় " + new Date().toLocaleTimeString("bn-BD");
+  }
+
+  if (command.includes("তারিখ")) {
+    return "আজ " + new Date().toLocaleDateString("bn-BD");
+  }
+
+  if (command.includes("গুগল")) {
+    window.open("https://www.google.com", "_blank");
+    return "গুগল খুলছি";
+  }
+
+  if (command.includes("ইউটিউব")) {
+    window.open("https://www.youtube.com", "_blank");
+    return "ইউটিউব খুলছি";
+  }
+
+  return null;
+  }
+
+
+ 
 </script>
 </body>
   </html>
