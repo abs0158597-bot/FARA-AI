@@ -145,7 +145,7 @@ if (extraReply) {
 function extraFeature(command) {
   command = command.toLowerCase();
 
-  if (command.includes("সময়") || command.includes("কটা বাজে")) {
+  if (command.includes("সময়") || command.includes("কটা বাজে") || command.includes("বাজে")) {
     return "এখন সময় " + new Date().toLocaleTimeString("bn-BD");
   }
 
