@@ -153,9 +153,16 @@ function extraFeature(command) {
     return "আজ " + new Date().toLocaleDateString("bn-BD");
   }
 
-  if (command.includes("গুগল")) {
+  if (command.includes("গুগল") || command.includes("সার্চ")) {
+  let query = command.replace(/গুগলে|গুগল|সার্চ করো|সার্চ|খুঁজে দাও/g, "").trim();
+
+  if (query === "") {
     window.open("https://www.google.com", "_blank");
     return "গুগল খুলছি";
+  }
+
+  window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank");
+  return query + " গুগলে সার্চ করছি";
   }
 
   if (command.includes("ইউটিউব")) {
