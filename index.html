@@ -169,12 +169,40 @@ function extraFeature(command) {
     window.open("https://www.youtube.com", "_blank");
     return "ইউটিউব খুলছি";
   }
+if (command.includes("যোগ") || command.includes("বিয়োগ") ||
+    command.includes("বিয়োগ") || command.includes("গুণ") ||
+    command.includes("ভাগ") || command.includes("হিসাব")) {
 
+  const digits = "০১২৩৪৫৬৭৮৯";
+  const normal = command.replace(/[০-৯]/g,
+    d => String(digits.indexOf(d)));
+
+  const match = normal.match(
+    /(\d+(?:\.\d+)?)\s*(যোগ|\+|বিয়োগ|বিয়োগ|-|গুণ|\*|ভাগ|\/)\s*(\d+(?:\.\d+)?)/ 
+  );
+
+  if (!match) return "উদাহরণ: ১২ যোগ ৫ বলো";
+
+  const a = Number(match[1]);
+  const b = Number(match[3]);
+  const op = match[2];
+  let result;
+
+  if (op === "যোগ" || op === "+") result = a + b;
+  else if (op === "বিয়োগ" || op === "বিয়োগ" || op === "-") result = a - b;
+  else if (op === "গুণ" || op === "*") result = a * b;
+  else if (op === "ভাগ" || op === "/") {
+    if (b === 0) return "শূন্য দিয়ে ভাগ করা যায় না";
+    result = a / b;
+  }
+
+  return "উত্তর " + result;
+ }
   return null;
   }
 
 
- 
+
 </script>
 </body>
   </html>
